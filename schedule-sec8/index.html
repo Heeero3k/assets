@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجدول الزمني سكشن 8</title>
+<meta name="claude:search" content="جدول زمني تفاعلي لتنفيذ مقطع من أعمال تمديد كابلات جهد عالٍ، يمتد 17 يوماً. يعرض مخطط جانت متحركاً ومقطعاً عرضياً للخندق يمتلئ طبقة بعد طبقة مع تشغيل الأيام، ونقاط التسليم للاستشاري، والمعدات والعمالة لكل يوم. تصميم أبيض وذهبي وأزرق باللغة العربية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF6,#0B1A30);--card:light-dark(#FFFFFF,#10264A);--cream:light-dark(#F4EFE3,#0E2242);
+--ink:light-dark(#0F2D52,#EEF2F8);--soft:light-dark(#4B5A6E,#A9B6C8);--line:light-dark(#E4DCC8,#24406A);
+--gold:#C9A24A;--goldt:light-dark(#8C6514,#E3C77F);--blue:light-dark(#1F5FA8,#7DB0EA);
+--p0:light-dark(#0F2D52,#8DB4E6);--p1:light-dark(#1F5FA8,#5E95D6);--p2:#C9A24A;--p3:light-dark(#4A505A,#AEB6C1);
+--soil:light-dark(#D9CBB0,#5E5240);--sand:light-dark(#EBD9A8,#9C8754);--sub1:light-dark(#BFAE8E,#7A6C52);--conc:light-dark(#C9CCD1,#6D7480)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.cairo{font-family:Cairo,Tahoma,Arial,sans-serif;margin:0}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header */
+.top{height:8px;display:flex}.top i{flex:1;background:var(--p0)}.top b{width:30%;background:var(--gold)}
+header.band{padding-bottom:24px}
+.brand{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center;font-size:15px;color:var(--soft)}
+.brand strong{color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
+.mark{display:flex;gap:12px;align-items:center}
+.mark span{width:44px;height:44px;border-radius:12px;background:var(--p0);display:grid;place-items:center;color:#E3C77F}
+.to{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;font-weight:800;margin-top:28px}
+.sub{color:var(--blue);font-size:18px;margin-top:8px;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:26px;border-top:3px solid var(--gold);border-bottom:1px solid var(--line)}
+.kpis div{padding:14px 12px 12px;border-inline-start:1px solid var(--line)}
+.kpis div:first-child{border-inline-start:0;padding-inline-start:0}
+.kpis b{display:block;font:800 clamp(26px,3.4vw,40px)/1.1 Cairo,Tahoma,sans-serif}
+.kpis span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div{border-inline-start:0;border-top:1px solid var(--line)}.kpis div:nth-child(-n+2){border-top:0}.kpis div{padding-inline-start:0}}
+
+/* gantt */
+.gband{background:var(--cream)}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.gantt{min-width:920px;display:grid;grid-template-columns:230px repeat(17,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.gantt .lab{grid-column:1;padding:10px 14px;font-size:15px;font-weight:700;border-top:1px solid var(--line);display:flex;align-items:center;background:var(--card);position:relative;z-index:2}
+.gantt .lab small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.dh{border-top:0;padding:8px 2px;text-align:center;font-size:13px;color:var(--soft);cursor:pointer;background:none;border:0;border-inline-start:1px solid var(--line);position:relative;z-index:2;min-height:62px}
+.dh b{display:block;font:800 17px/1.2 Cairo,Tahoma,sans-serif;color:var(--ink)}
+.dh.fri{color:var(--goldt)}
+.dh.sel{background:var(--p0);color:#fff}.dh.sel b{color:#fff}
+:root[data-theme=dark] .dh.sel{color:#0B1A30}
+.mo{grid-column:1;display:flex;align-items:end;padding:8px 14px;font-weight:700;color:var(--goldt)}
+.cell{border-top:1px solid var(--line);border-inline-start:1px solid var(--line);min-height:52px;position:relative}
+.bar{position:absolute;inset-block:12px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;transform-origin:right center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;z-index:1;white-space:nowrap;overflow:hidden;padding-inline:8px}
+.bar.p2{color:#0F2D52}
+@keyframes grow{from{transform:scaleX(0);opacity:.2}}
+.dia{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.dia i{width:18px;height:18px;background:var(--gold);transform:rotate(45deg);border:3px solid var(--card);box-shadow:0 0 0 2px var(--gold);animation:pop .5s ease both}
+@keyframes pop{from{transform:rotate(45deg) scale(0)}}
+.col{position:absolute;top:0;bottom:0;background:light-dark(rgba(15,45,82,.07),rgba(227,199,127,.09));z-index:0;transition:inset-inline-start .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.todayln{position:absolute;top:0;bottom:0;width:3px;background:var(--gold);z-index:3;pointer-events:none}
+.todayln span{position:absolute;bottom:6px;inset-inline-start:6px;background:var(--gold);color:#0F2D52;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;white-space:nowrap}
+
+/* player */
+.player{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;position:relative}
+.stage #xs{width:100%;height:auto;display:block;direction:ltr}
+.ly{opacity:0;transform:translateY(-14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.ly.on{opacity:1;transform:none}
+.plug{transform-box:fill-box;transform-origin:center bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mach{transition:opacity .5s}
+.dig{animation:dig 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:80% 90%}
+@keyframes dig{50%{transform:rotate(-9deg)}}
+.roll{animation:roll 3s ease-in-out infinite}
+@keyframes roll{50%{transform:translateX(150px)}}
+.svl{font:700 13px Cairo,Tahoma,sans-serif;fill:var(--ink)}
+.svs{font:500 12px Tajawal,Tahoma,sans-serif;fill:var(--soft)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--p0);color:#fff;border-color:var(--p0)}
+:root[data-theme=dark] .btn.main{color:#0B1A30}
+#day{flex:1;min-width:160px;accent-color:var(--gold);height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.dtop{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.dnum{font:800 15px Cairo,Tahoma,sans-serif;color:var(--goldt)}
+.ddate{font:800 clamp(24px,3vw,32px)/1.15 Cairo,Tahoma,sans-serif}
+.chip{border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap}
+.chip.p2{color:#0F2D52}
+.act{font-size:19px;font-weight:700;margin-top:16px;line-height:1.5}
+.en{font-size:14px;color:var(--soft);margin-top:6px;direction:ltr;text-align:right}
+.hold{margin-top:14px;display:flex;gap:10px;align-items:center;background:light-dark(#F6EDD8,#2A3550);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--goldt)}
+.hold i{width:14px;height:14px;background:var(--gold);transform:rotate(45deg);flex:none}
+.flag{margin-top:10px;font-size:14px;color:var(--blue);display:flex;gap:8px}
+h3{font-size:16px;font-weight:800;margin:20px 0 10px;color:var(--soft)}
+.eqs{display:flex;flex-wrap:wrap;gap:10px}
+.eq{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px;animation:pop2 .4s ease both}
+.eq svg{width:42px;height:28px;flex:none}
+.eq b{font:800 18px Cairo,Tahoma,sans-serif;color:var(--goldt)}
+@keyframes pop2{from{opacity:0;transform:translateY(8px)}}
+.crew{display:flex;flex-wrap:wrap;gap:4px;align-items:end}
+.crew svg{width:22px;height:34px}
+.crew .k{fill:var(--p0)}.crew .f{fill:var(--blue)}.crew .r{fill:var(--gold)}.crew .l{fill:var(--soft)}
+.crewk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:8px}
+.crewk i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+
+/* resources */
+.hist{min-width:720px;display:grid;grid-template-columns:110px repeat(17,minmax(0,1fr));gap:0 6px;align-items:end}
+.hist .y{font-size:14px;color:var(--soft);font-weight:700;align-self:center}
+.hcol{height:180px;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;cursor:pointer;border:0;background:none;padding:0}
+.hcol span{font:800 15px Cairo,Tahoma,sans-serif;text-align:center;color:var(--ink);margin-bottom:4px}
+.hcol i{display:block;border-radius:8px 8px 3px 3px;transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hcol.na i{background:repeating-linear-gradient(135deg,var(--line) 0 6px,transparent 6px 12px);height:30px;border:1px dashed var(--line)}
+.hcol.sel span{color:var(--goldt)}
+@keyframes rise{from{transform:scaleY(0)}}
+.hx{font-size:13px;color:var(--soft);text-align:center;padding-top:6px;border-top:2px solid var(--line)}
+.crewrow div{text-align:center;font:800 15px Cairo,Tahoma,sans-serif;padding:8px 0;border-top:1px solid var(--line)}
+.crewrow div.na{color:var(--soft);font-weight:500}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:32px}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.erow{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.erow .t{display:flex;align-items:center;gap:8px;font-weight:700}
+.erow .t svg{width:36px;height:24px;flex:none}
+.erow .tr{height:16px;background:var(--cream);border-radius:8px;overflow:hidden}
+.erow .tr i{display:block;height:100%;background:var(--p0);border-radius:8px;transform-origin:right;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.erow .v{font:800 16px Cairo,Tahoma,sans-serif;text-align:left}
+.erow small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps:before{content:"";position:absolute;inset-block:12px;inset-inline-start:13px;width:3px;background:var(--gold)}
+.steps li{position:relative;padding:8px 0 14px;padding-inline-start:44px;cursor:pointer}
+.steps li:before{content:"";position:absolute;inset-inline-start:6px;top:14px;width:14px;height:14px;background:var(--gold);transform:rotate(45deg);border:3px solid var(--bg)}
+.steps b{font-family:Cairo,Tahoma,sans-serif}
+.steps span{display:block;color:var(--soft);font-size:15px}
+
+/* notes */
+.notes{background:var(--p0);color:#EEF2F8}
+:root[data-theme=dark] .notes{background:#0E2242}
+.notes h2{color:#fff}
+.nlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.nlist div{border:1px solid rgba(227,199,127,.35);border-radius:16px;padding:16px 18px}
+.nlist b{display:block;color:#E3C77F;font-family:Cairo,Tahoma,sans-serif;margin-bottom:4px}
+.nlist p{color:#D5DEEA;font-size:15px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b></b><i></i></div>
+<header class="band">
+<div class="wrap">
+<div class="brand">
+<div class="mark"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><div><strong>مؤسسة Bdoudr</strong><br>إدارة المشاريع والتخطيط</div></div>
+<p class="to">مقدم إلى: <strong>شركة هيف HAIF CO.</strong> — عناية م. عبدالرحمن ويس</p>
+</div>
+<h1>الجدول الزمني لتنفيذ سكشن 8</h1>
+<p class="sub">تمديد كابلات الجهد العالي 110 ك.ف — بني نجار، المدينة المنورة · من 26 ديسمبر 2026 إلى 11 يناير 2027</p>
+<div class="kpis">
+<div><b>17</b><span>يوماً تقويمياً</span></div>
+<div><b>4</b><span>مراحل تنفيذ</span></div>
+<div><b>6</b><span>تسليمات للاستشاري</span></div>
+<div><b>12</b><span>فرداً في فريق الموقع يومياً</span></div>
+<div><b>7</b><span>معدات في ذروة الحفر</span></div>
+</div>
+</div>
+</header>
+
+<section class="band gband" id="gantt-sec">
+<div class="wrap">
+<div class="ghead">
+<h2>مخطط التنفيذ اليومي</h2>
+<div class="legend" id="legend"></div>
+</div>
+<div class="scroll"><div class="gantt" id="gantt"></div></div>
+<p class="sub" style="font-size:14px;color:var(--soft);margin-top:10px">اضغط على أي يوم لعرض تفاصيله في المقطع العرضي أدناه، أو شغّل العرض لمتابعة التنفيذ يوماً بيوم.</p>
+</div>
+</section>
+
+<section class="band" id="player-sec">
+<div class="wrap player">
+<div>
+<div class="stage">
+<svg id="xs" viewBox="0 0 640 400" role="img" aria-label="مقطع عرضي للخندق يُظهر طبقات التنفيذ المنجزة حتى اليوم المختار">
+<rect x="0" y="0" width="640" height="64" fill="none"/>
+<rect x="0" y="64" width="640" height="336" fill="var(--soil)"/>
+<g fill="var(--soft)" opacity=".35"><circle cx="70" cy="130" r="3"/><circle cx="110" cy="210" r="4"/><circle cx="60" cy="300" r="3"/><circle cx="560" cy="150" r="3"/><circle cx="600" cy="250" r="4"/><circle cx="545" cy="330" r="3"/></g>
+<rect x="0" y="52" width="640" height="14" fill="var(--p3)"/>
+<!-- trench void -->
+<rect x="200" y="52" width="250" height="290" fill="var(--bg)"/>
+<!-- joint bay pit -->
+<g class="ly" data-s="3"><rect x="470" y="200" width="80" height="142" fill="var(--bg)" stroke="var(--soft)" stroke-dasharray="6 5" stroke-width="2"/></g>
+<g class="ly" data-s="4"><rect x="470" y="262" width="80" height="80" fill="var(--conc)"/><text class="svs" x="510" y="306" text-anchor="middle">خرسانة</text></g>
+<!-- duct bank -->
+<g class="ly" data-s="1" id="pipes"><g fill="none" stroke="var(--blue)" stroke-width="4"><circle cx="250" cy="312" r="13"/><circle cx="295" cy="312" r="13"/><circle cx="340" cy="312" r="13"/><circle cx="385" cy="312" r="13"/><circle cx="272" cy="284" r="13"/><circle cx="318" cy="284" r="13"/><circle cx="362" cy="284" r="13"/></g></g>
+<g class="ly" data-s="2"><rect x="214" y="262" width="222" height="78" rx="4" fill="var(--conc)" opacity=".75"/></g>
+<g class="ly" data-s="5"><g fill="var(--gold)"><circle cx="250" cy="312" r="7"/><circle cx="295" cy="312" r="7"/><circle cx="340" cy="312" r="7"/><circle cx="385" cy="312" r="7"/><circle cx="272" cy="284" r="7"/><circle cx="318" cy="284" r="7"/><circle cx="362" cy="284" r="7"/></g></g>
+<g class="ly" data-s="4"><rect x="200" y="236" width="250" height="26" fill="var(--sand)"/></g>
+<g class="ly" data-s="6"><rect x="200" y="196" width="250" height="40" fill="var(--sand)"/><circle cx="420" cy="216" r="8" fill="none" stroke="#E07A1F" stroke-width="4"/></g>
+<g class="ly" data-s="7"><rect x="200" y="188" width="250" height="8" fill="#B23A2E"/><path d="M200 182 H450" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/></g>
+<g class="ly" data-s="8"><rect x="200" y="146" width="250" height="36" fill="var(--sub1)"/></g>
+<g class="ly" data-s="10"><rect x="200" y="106" width="250" height="40" fill="var(--sub1)"/></g>
+<g class="ly" data-s="12"><rect x="200" y="66" width="250" height="40" fill="var(--sub1)"/></g>
+<g class="ly" data-s="9"><path d="M206 164 h238" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6" opacity=".6"/></g>
+<g class="ly" data-s="11"><path d="M206 126 h238" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6" opacity=".6"/></g>
+<g class="ly" data-s="13"><path d="M206 86 h238" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6" opacity=".6"/></g>
+<g class="ly" data-s="15"><rect x="200" y="52" width="250" height="14" fill="#2B2F36"/></g>
+<!-- soil plug: unexcavated part -->
+<rect class="plug" id="plug" x="200" y="52" width="250" height="290" fill="var(--soil)"/>
+<!-- labels -->
+<g id="labels"></g>
+<!-- machines -->
+<g class="mach" id="exc" opacity="0" transform="translate(470 6)">
+<g class="dig"><path d="M58 20 L96 4 L112 34" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 32 l14 6 -6 12 -14 -4z" fill="var(--gold)"/></g>
+<rect x="14" y="16" width="52" height="24" rx="5" fill="var(--gold)"/><rect x="40" y="6" width="22" height="16" rx="3" fill="var(--p0)"/>
+<rect x="6" y="38" width="72" height="12" rx="6" fill="var(--p3)"/>
+</g>
+<g class="mach" id="rol" opacity="0" transform="translate(206 14)">
+<g class="roll"><rect x="0" y="4" width="46" height="22" rx="5" fill="var(--gold)"/><rect x="26" y="-6" width="16" height="14" rx="3" fill="var(--p0)"/><rect x="-14" y="20" width="30" height="18" rx="9" fill="var(--p3)"/><circle cx="38" cy="30" r="8" fill="var(--p3)"/></g>
+</g>
+<text class="svs" x="20" y="44" id="surf">منسوب الطريق</text>
+</svg>
+<div class="ctrl">
+<button class="btn main" id="play" type="button" aria-label="تشغيل العرض"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="pi" d="M17 4v16L5 12z"/></svg><span id="pl">تشغيل</span></button>
+<button class="btn" id="prev" type="button" aria-label="اليوم السابق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<input type="range" id="day" min="0" max="16" value="0" aria-label="اختيار اليوم">
+<button class="btn" id="next" type="button" aria-label="اليوم التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+</div>
+</div>
+</div>
+<div class="card" id="dcard" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band gband" id="res-sec">
+<div class="wrap">
+<h2>المعدات والعمالة يوماً بيوم</h2>
+<p style="color:var(--soft);margin-top:6px">ذروة المعدات في أيام الحفر الأربعة الأولى (7 معدات)، ثم تنخفض إلى 3–4 معدات في أعمال الردم والطبقات.</p>
+<div class="scroll" style="margin-top:20px"><div class="hist" id="hist"></div></div>
+<div class="rgrid">
+<div class="card"><h3 style="margin-top:0">أيام تشغيل كل معدة</h3><div id="eqsum"></div></div>
+<div class="card"><h3 style="margin-top:0">نقاط التسليم للاستشاري</h3><ol class="steps" id="holds"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band notes" id="notes-sec">
+<div class="wrap">
+<h2>ملاحظات على بيانات الجدول قبل الاعتماد</h2>
+<div class="nlist">
+<div><b>31 ديسمبر — سكشن 6</b><p>ينص الملف على «بدء العمل في سكشن 6»، بينما المقطع 6 مستبعد حالياً من نطاق العمل. يحتاج تأكيداً.</p></div>
+<div><b>4 يناير — العمالة</b><p>لم تُحدَّد العمالة لهذا اليوم في الملف، والمفترض استمرار الفريق نفسه (12 فرداً).</p></div>
+<div><b>10–11 يناير — السفلتة</b><p>لم تُحدَّد معدات السفلتة في الملف؛ إن كانت عبر مقاول باطن فيُذكر ذلك صراحة.</p></div>
+<div><b>2 يناير — وصف النشاط</b><p>النص في الملف غير مكتمل: «Installation of Tiles &amp; wire mesh and making».</p></div>
+<div><b>9 يناير — «MC»</b><p>الرمز كما ورد في الملف دون تفسير؛ يُستحسن كتابته كاملاً.</p></div>
+<div><b>العمل أيام الجمعة</b><p>الجدول يشمل يومي الجمعة 1 و8 يناير؛ يلزم التأكد من التصاريح وتوفر الاستشاري لاستلام الطبقات.</p></div>
+</div>
+</div>
+</section>
+
+<footer class="band" style="padding-block:20px">
+<span>مؤسسة Bdoudr — إدارة المشاريع والتخطيط · مشروع كابلات 110 ك.ف بني نجار</span>
+<span>المصدر: ملف «جدول زمني بني نجار سكشن 8»</span>
+</footer>
+
+<script>
+{
+const MONTH=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const PH=[{n:'الحفر ومجرى الكابلات',c:'var(--p0)'},{n:'الخرسانة وسحب الكابلات',c:'var(--p1)'},{n:'الردم وطبقات الأساس',c:'var(--p2)'},{n:'السفلتة',c:'var(--p3)'}];
+const EQN={poc:'حفار بوكلين',jcb:'JCB',trk:'شاحنة',cut:'قصاصة أسفلت',bob:'بوبكات',rol:'هراس دك'};
+const A={poc:1,jcb:2,trk:2,cut:2},B={bob:1,jcb:2},C={bob:1,jcb:2,rol:1};
+const D=[
+{p:0,a:'استكمال الحفر قرب المحطة وأعمال الأسفلت',e:'Complete excavation near S/S and asphalting work',q:A},
+{p:0,a:'تسليم منطقة حفر مجرى الكابلات للاستشاري، تركيب مواسير PVC، حفر غرف الوصلات، وقص أسفلت لمسافة 50 م.ط',e:'Handing over the duct bank excavated area to consultant - Installation of PVC pipe. Joint excavation. Asphalt cutting for 50 LMR',q:A,h:'تسليم منطقة حفر مجرى الكابلات'},
+{p:0,a:'استكمال حفر المقطع وتركيب مجرى الكابلات (Duct bank)',e:'Complete section excavation - Installation of Duct bank',q:A},
+{p:0,a:'استكمال حفر سكشن 8، وحفر غرف الوصلات وصناديق الربط',e:'Complete section 8 excavation - joint bay & link box excavation',q:A},
+{p:1,a:'صب خرسانة غرف الوصلات وفرشة الرمل لمجرى الكابلات',e:'Pouring concrete for Joint bay, sand bedding of duct bank',q:B},
+{p:1,a:'تسليم أعمال الردم والمواسير، وبدء سحب الكابلات',e:'Handing over backfilling & ducts work - cable pulling. Starting work in sec-6',q:B,h:'تسليم الردم وأعمال المواسير',f:'يذكر الملف «بدء العمل في سكشن 6» — المقطع 6 مستبعد حالياً من النطاق'},
+{p:2,a:'الردم الرملي وتمديد مواسير الألياف البصرية (FOC) ثم الردم',e:'Sand backfill - laying FOC duct & backfill',q:B},
+{p:2,a:'تركيب البلاطات التحذيرية والشبك',e:'Installation of Tiles & wire mesh and making',q:B,f:'وصف النشاط في الملف غير مكتمل'},
+{p:2,a:'تنفيذ الطبقة الأولى من الأساس (Subbase)',e:'Installation of 1st layer of subbase',q:C},
+{p:2,a:'دك الطبقة الأولى وتسليمها للاستشاري',e:'Compaction & handing over to consultant',q:C,h:'استلام الطبقة الأولى',f:'العمالة غير محددة في الملف لهذا اليوم',nc:1},
+{p:2,a:'تنفيذ الطبقة الثانية من الأساس',e:'Installation of 2nd layer of subbase',q:C},
+{p:2,a:'دك الطبقة الثانية وتسليمها للاستشاري',e:'Compaction & handing over to consultant',q:C,h:'استلام الطبقة الثانية'},
+{p:2,a:'تنفيذ الطبقة الثالثة من الأساس',e:'Installation of 3rd layer of subbase',q:C},
+{p:2,a:'دك الطبقة الثالثة وتسليمها للاستشاري',e:'Compaction & handing over to consultant',q:C,h:'استلام الطبقة الثالثة'},
+{p:2,a:'الدك النهائي والتسليم للاستشاري (MC)',e:'Compaction & handing over to consultant - MC',q:C,h:'التسليم النهائي للطبقات'},
+{p:3,a:'السفلتة',e:'Asphalting (10 & 11)',q:null},
+{p:3,a:'السفلتة',e:'Asphalting (10 & 11)',q:null}
+];
+const ROWS=[
+{n:'الحفر وقص الأسفلت',s:0,t:3,p:0},
+{n:'مجرى الكابلات ومواسير PVC',s:1,t:2,p:0},
+{n:'غرف الوصلات وصناديق الربط',sm:'حفر ثم صب الخرسانة',s:1,t:4,p:1},
+{n:'فرشة الرمل وسحب الكابلات',s:4,t:5,p:1},
+{n:'الردم الرملي ومواسير الألياف',s:6,t:6,p:2},
+{n:'البلاط التحذيري والشبك',s:7,t:7,p:2},
+{n:'الطبقة الأولى + الدك',s:8,t:9,p:2},
+{n:'الطبقة الثانية + الدك',s:10,t:11,p:2},
+{n:'الطبقة الثالثة + الدك النهائي',s:12,t:14,p:2},
+{n:'السفلتة',s:15,t:16,p:3}
+];
+const start=new Date(2026,11,26);
+const dt=i=>new Date(2026,11,26+i);
+const fmt=d=>d.getDate()+' '+MONTH[d.getMonth()];
+const now=new Date();const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const TODAY=Math.round((t0-start)/864e5);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ICON={
+poc:'<svg viewBox="0 0 42 28" aria-hidden="true"><path d="M20 10 L30 3 L38 14" fill="none" stroke="var(--gold)" stroke-width="3.2" stroke-linecap="round"/><path d="M35 13l5 3-3 4-4-2z" fill="var(--gold)"/><rect x="4" y="9" width="20" height="10" rx="2" fill="var(--gold)"/><rect x="13" y="5" width="9" height="6" rx="1" fill="var(--p0)"/><rect x="2" y="19" width="26" height="6" rx="3" fill="var(--p3)"/></svg>',
+jcb:'<svg viewBox="0 0 42 28" aria-hidden="true"><rect x="10" y="8" width="18" height="11" rx="2" fill="var(--gold)"/><rect x="16" y="3" width="9" height="7" rx="1" fill="var(--p0)"/><path d="M10 12 H3 v6 h6" fill="none" stroke="var(--gold)" stroke-width="3"/><path d="M28 10 l8 -4 4 8" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="22" r="4.5" fill="var(--p3)"/><circle cx="27" cy="22" r="4.5" fill="var(--p3)"/></svg>',
+trk:'<svg viewBox="0 0 42 28" aria-hidden="true"><path d="M4 6 h22 v13 h-22z" fill="var(--blue)"/><path d="M26 10 h7 l5 5 v4 h-12z" fill="var(--p0)"/><circle cx="11" cy="22" r="4" fill="var(--p3)"/><circle cx="31" cy="22" r="4" fill="var(--p3)"/></svg>',
+cut:'<svg viewBox="0 0 42 28" aria-hidden="true"><rect x="10" y="8" width="18" height="9" rx="2" fill="var(--gold)"/><path d="M12 8 L4 2" stroke="var(--p0)" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="19" r="7" fill="none" stroke="var(--p3)" stroke-width="3"/><circle cx="30" cy="19" r="2" fill="var(--p3)"/><circle cx="13" cy="21" r="3" fill="var(--p3)"/></svg>',
+bob:'<svg viewBox="0 0 42 28" aria-hidden="true"><rect x="12" y="6" width="16" height="13" rx="3" fill="var(--gold)"/><rect x="15" y="8" width="8" height="6" rx="1" fill="var(--p0)"/><path d="M28 10 h6 v8 h6" fill="none" stroke="var(--gold)" stroke-width="3"/><rect x="10" y="19" width="20" height="6" rx="3" fill="var(--p3)"/></svg>',
+rol:'<svg viewBox="0 0 42 28" aria-hidden="true"><rect x="14" y="6" width="18" height="11" rx="2" fill="var(--gold)"/><rect x="22" y="2" width="8" height="6" rx="1" fill="var(--p0)"/><rect x="2" y="14" width="16" height="11" rx="5.5" fill="var(--p3)"/><circle cx="32" cy="21" r="4.5" fill="var(--p3)"/></svg>'
+};
+
+/* legend */
+$('legend').innerHTML=PH.map(p=>'<span><i style="background:'+p.c+'"></i>'+p.n+'</span>').join('')+'<span><i style="background:var(--gold);transform:rotate(45deg) scale(.8)"></i>تسليم للاستشاري</span>';
+
+/* gantt */
+const G=$('gantt');
+let h='<div class="mo">ديسمبر ← يناير</div>';
+for(let i=0;i<17;i++){const d=dt(i);h+='<button type="button" class="dh'+(d.getDay()===5?' fri':'')+'" data-i="'+i+'" style="grid-row:1;grid-column:'+(i+2)+'"><b>'+d.getDate()+'</b>'+WD[d.getDay()].replace('ال','')+'</button>';}
+ROWS.forEach((r,k)=>{const row=k+2;
+h+='<div class="lab" style="grid-row:'+row+'"><div>'+r.n+(r.sm?'<small>'+r.sm+'</small>':'')+'</div></div>';
+for(let i=0;i<17;i++)h+='<div class="cell" style="grid-row:'+row+';grid-column:'+(i+2)+'"></div>';
+const days=r.t-r.s+1;
+h+='<div style="grid-row:'+row+';grid-column:'+(r.s+2)+' / span '+days+';position:relative"><div class="bar'+(r.p===2?' p2':'')+'" style="inset-inline:5px;background:'+PH[r.p].c+';animation-delay:'+(k*90)+'ms">'+(days>1?days+' أيام':'يوم')+'</div></div>';
+});
+const MR=ROWS.length+2;
+h+='<div class="lab" style="grid-row:'+MR+'"><div>تسليم للاستشاري</div></div>';
+for(let i=0;i<17;i++)h+='<div class="cell" style="grid-row:'+MR+';grid-column:'+(i+2)+'">'+(D[i].h?'<div class="dia" title="'+esc(D[i].h)+'"><i style="animation-delay:'+(900+i*40)+'ms"></i></div>':'')+'</div>';
+h+='<div class="col" id="gcol"></div>';
+if(TODAY>=0&&TODAY<17)h+='<div class="todayln" id="tl"><span>اليوم</span></div>';
+G.innerHTML=h;
+
+/* layer labels in svg */
+const LBL=[[1,318,'مواسير PVC'],[2,278,'مجرى خرساني'],[4,249,'فرشة رمل'],[6,216,'ردم رملي + ألياف'],[7,188,'بلاط تحذيري وشبك'],[8,164,'طبقة أساس 1'],[10,126,'طبقة أساس 2'],[12,86,'طبقة أساس 3'],[15,59,'أسفلت']];
+$('labels').innerHTML=LBL.map(([s,y,t])=>'<g class="ly" data-s="'+s+'"><path d="M150 '+y+' H198" stroke="var(--soft)" stroke-width="1.2"/><text class="svl" x="146" y="'+(y+4)+'" text-anchor="end">'+t+'</text></g>').join('');
+
+/* histogram */
+const tot=q=>q?Object.values(q).reduce((a,b)=>a+b,0):0;
+let hh='<div class="y">المعدات</div>';
+D.forEach((d,i)=>{const n=tot(d.q);hh+='<button type="button" class="hcol'+(d.q?'':' na')+'" data-i="'+i+'" aria-label="'+fmt(dt(i))+': '+(d.q?n+' معدات':'غير محدد')+'"><span>'+(d.q?n:'—')+'</span><i style="'+(d.q?'height:'+(n/7*140)+'px;background:'+PH[d.p].c+';':'')+'animation-delay:'+(i*40)+'ms"></i></button>';});
+hh+='<div></div>';D.forEach((d,i)=>{hh+='<div class="hx">'+dt(i).getDate()+'</div>';});
+hh+='<div class="y crewrow" style="padding-top:8px">العمالة</div>';
+D.forEach(d=>{hh+='<div class="crewrow"><div class="'+(d.nc?'na':'')+'">'+(d.nc?'—':'12')+'</div></div>';});
+$('hist').innerHTML=hh;
+
+/* equipment summary */
+const days={};D.forEach((d,i)=>{if(d.q)for(const k in d.q){(days[k]=days[k]||{c:d.q[k],f:i,l:i,n:0});days[k].l=i;days[k].n++;}});
+$('eqsum').innerHTML=Object.keys(EQN).map((k,j)=>{const x=days[k];return '<div class="erow"><div class="t">'+ICON[k]+'<div>'+EQN[k]+'<small>×'+x.c+'</small></div></div><div class="tr"><i style="width:'+(x.n/17*100)+'%;animation-delay:'+(j*80)+'ms"></i></div><div class="v">'+x.n+' يوم<small>'+fmt(dt(x.f))+' – '+fmt(dt(x.l))+'</small></div></div>';}).join('')+'<p style="font-size:14px;color:var(--soft);margin-top:10px">معدات السفلتة (10–11 يناير) غير محددة في الملف.</p>';
+
+/* holds */
+$('holds').innerHTML=D.map((d,i)=>d.h?'<li data-i="'+i+'" tabindex="0"><b>'+WD[dt(i).getDay()]+' '+fmt(dt(i))+'</b><span>'+d.h+'</span></li>':'').join('');
+
+/* crew svg */
+const person=c=>'<svg viewBox="0 0 22 34" aria-hidden="true"><circle class="'+c+'" cx="11" cy="7" r="5.5"/><path class="'+c+'" d="M3 33 V20 a8 8 0 0 1 16 0 V33z"/></svg>';
+const crewHTML=person('k')+person('f')+person('r')+person('r')+Array(8).fill(person('l')).join('');
+
+/* state */
+let cur=Math.min(Math.max(TODAY,0),16),timer=null;
+const lys=[...document.querySelectorAll('#xs .ly')];
+function render(i){
+cur=i;const d=D[i],dd=dt(i);
+$('day').value=i;
+lys.forEach(g=>g.classList.toggle('on',i>=+g.dataset.s));
+$('plug').style.transform=i===0?'scaleY(.38)':'scaleY(0)';
+$('exc').style.opacity=i<=3?1:0;
+$('rol').style.opacity=i>=8&&i<=14?1:0;
+document.querySelectorAll('.dh').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
+document.querySelectorAll('.hcol').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
+const cols=[...document.querySelectorAll('.dh')];const c=cols[i];
+const gc=$('gcol');gc.style.width=c.offsetWidth+'px';gc.style.insetInlineStart=(G.offsetWidth-c.offsetLeft-c.offsetWidth)+'px';
+const st=TODAY<0?'':(i<TODAY?'مخطط — قبل اليوم':i===TODAY?'اليوم':'');
+$('dcard').innerHTML=
+'<div class="dtop"><div><p class="dnum">اليوم '+(i+1)+' من 17'+(st?' · '+st:'')+'</p><p class="ddate">'+WD[dd.getDay()]+' '+fmt(dd)+' '+dd.getFullYear()+'</p></div><span class="chip'+(d.p===2?' p2':'')+'" style="background:'+PH[d.p].c+'">'+PH[d.p].n+'</span></div>'+
+'<p class="act">'+d.a+'</p><p class="en">'+esc(d.e)+'</p>'+
+(d.h?'<div class="hold"><i></i>تسليم للاستشاري: '+d.h+'</div>':'')+
+(d.f?'<p class="flag">ملاحظة: '+d.f+'</p>':'')+
+'<h3>المعدات</h3>'+(d.q?'<div class="eqs">'+Object.entries(d.q).map(([k,n],j)=>'<div class="eq" style="animation-delay:'+(j*70)+'ms">'+ICON[k]+'<span>'+EQN[k]+'</span><b>×'+n+'</b></div>').join('')+'</div>':'<p style="color:var(--soft)">غير محددة في الملف لأيام السفلتة</p>')+
+'<h3>فريق الموقع</h3>'+(d.nc?'<p style="color:var(--soft)">غير محدد في الملف لهذا اليوم</p>':'<div class="crew">'+crewHTML+'</div><div class="crewk"><span><i style="background:var(--p0)"></i>مهندس موقع</span><span><i style="background:var(--blue)"></i>فورمان</span><span><i style="background:var(--gold)"></i>مندوبا علاقات عامة (PR)</span><span><i style="background:var(--soft)"></i>8 عمال</span></div>');
+}
+function place(){const tl=$('tl');if(tl){const c=document.querySelectorAll('.dh')[TODAY];tl.style.insetInlineStart=(G.offsetWidth-c.offsetLeft-c.offsetWidth/2-1)+'px';}render(cur);}
+function stop(){clearInterval(timer);timer=null;$('pl').textContent='تشغيل';$('pi').setAttribute('d','M17 4v16L5 12z');}
+function play(){if(timer){stop();return;}if(cur>=16)render(0);$('pl').textContent='إيقاف';$('pi').setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');timer=setInterval(()=>{if(cur>=16){stop();return;}render(cur+1);},1700);}
+$('play').addEventListener('click',play);
+$('next').addEventListener('click',()=>{stop();render(Math.min(16,cur+1));});
+$('prev').addEventListener('click',()=>{stop();render(Math.max(0,cur-1));});
+$('day').addEventListener('input',e=>{stop();render(+e.target.value);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!b.matches('input')){stop();render(+b.dataset.i);if(b.closest('#gantt,#hist,#holds'))$('player-sec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowLeft'){stop();render(Math.min(16,cur+1));}if(e.key==='ArrowRight'){stop();render(Math.max(0,cur-1));}if(e.key==='Enter'&&e.target.closest('#holds li'))e.target.click();});
+const ro=new ResizeObserver(place);ro.observe(G);
+place();
+}
+</script>
+</body>
+</html>
