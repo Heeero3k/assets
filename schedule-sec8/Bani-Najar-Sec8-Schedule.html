@@ -78,10 +78,10 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800}
 .ly.on{opacity:1;transform:none}
 .plug{transform-box:fill-box;transform-origin:center bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .mach{transition:opacity .5s}
-.dig{animation:dig 1.8s ease-in-out infinite;transform-box:view-box;transform-origin:503px 15px}
+.dig{animation:dig 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:84% 71%}
 @keyframes dig{50%{transform:rotate(-7deg)}}
 .roll{animation:roll 3s ease-in-out infinite}
-@keyframes roll{50%{transform:translateX(118px)}}
+@keyframes roll{50%{transform:translateX(238px)}}
 .svl{font:700 13px Cairo,Tahoma,sans-serif;fill:var(--ink)}
 .svs{font:500 12px Tajawal,Tahoma,sans-serif;fill:var(--soft)}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
@@ -187,7 +187,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-s
 <div class="wrap player">
 <div>
 <div class="stage">
-<svg id="xs" viewBox="0 -60 640 460" role="img" aria-label="مقطع عرضي واقعي للخندق يُظهر طبقات التنفيذ المنجزة حتى اليوم المختار">
+<svg id="xs" viewBox="0 -60 640 372" role="img" aria-label="مقطع عرضي بمقياس للخندق بعرض 2.45 متر وعمق 1.40 متر يُظهر طبقات التنفيذ المنجزة حتى اليوم المختار">
 <defs>
 <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
 <linearGradient id="soilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--soilT)"/><stop offset="1" style="stop-color:var(--soilB)"/></linearGradient>
@@ -197,8 +197,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-s
 <pattern id="asphP" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" style="fill:var(--asph)"/><circle cx="2" cy="3" r=".9" fill="#9AA0A8"/><circle cx="8" cy="7" r="1.1" fill="#70767F"/><circle cx="10" cy="2" r=".6" fill="#B5BAC1"/><circle cx="5" cy="8" r=".5" fill="#C4C8CE"/></pattern>
 <pattern id="sandP" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" style="fill:var(--sand)"/><circle cx="2" cy="2" r=".7" fill="#8B6F35" opacity=".45"/><circle cx="7" cy="5" r=".6" fill="#fff" opacity=".5"/><circle cx="4" cy="6.5" r=".5" fill="#8B6F35" opacity=".35"/></pattern>
 <pattern id="gravP" width="24" height="16" patternUnits="userSpaceOnUse"><rect width="24" height="16" style="fill:var(--sub1)"/><path d="M2 4 l4 -2 3 3 -2 3 -4 0z" fill="#fff" opacity=".22"/><path d="M13 9 l5 -1 2 4 -4 2 -3 -2z" fill="#000" opacity=".16"/><path d="M19 2 l3 1 0 3 -3 0z" fill="#000" opacity=".12"/><circle cx="8" cy="12" r="1.4" fill="#fff" opacity=".2"/></pattern>
-<pattern id="concP" width="14" height="12" patternUnits="userSpaceOnUse"><rect width="14" height="12" style="fill:var(--conc)"/><circle cx="3" cy="3" r="1" fill="#000" opacity=".14"/><circle cx="10" cy="8" r="1.4" fill="#fff" opacity=".35"/><circle cx="6" cy="10" r=".7" fill="#000" opacity=".18"/></pattern>
-<pattern id="tileP" width="30" height="8" patternUnits="userSpaceOnUse"><rect width="30" height="8" fill="#B8392C"/><rect width="30" height="2" fill="#D6574A"/><rect x="29" width="1" height="8" fill="#6E1E16"/></pattern>
+<pattern id="concP" width="14" height="12" patternUnits="userSpaceOnUse"><rect width="14" height="12" style="fill:var(--conc)"/><circle cx="3" cy="3" r="1" fill="#000" opacity=".12"/><circle cx="10" cy="8" r="1.4" fill="#fff" opacity=".35"/><circle cx="6" cy="10" r=".7" fill="#000" opacity=".16"/></pattern>
+<pattern id="tileP" width="36" height="10" patternUnits="userSpaceOnUse"><rect width="36" height="10" fill="#C24A30"/><rect width="36" height="2.5" fill="#DE6A4E"/><rect x="34.5" width="1.5" height="10" fill="#7A2A18"/></pattern>
+<pattern id="tapeP" width="14" height="4" patternUnits="userSpaceOnUse"><rect width="14" height="4" fill="#F2B51C"/><rect width="7" height="4" fill="#E8611E"/></pattern>
 <radialGradient id="pipeG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F2A456"/><stop offset=".6" stop-color="#D97A26"/><stop offset="1" stop-color="#8E4A12"/></radialGradient>
 <radialGradient id="drumG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D7DBE0"/><stop offset="1" stop-color="#5C626B"/></radialGradient>
 <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBC567"/><stop offset="1" stop-color="#B78A2C"/></linearGradient>
@@ -210,57 +211,59 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-s
 <g style="fill:var(--city)"><rect x="120" y="-18" width="38" height="70"/><rect x="164" y="-34" width="30" height="86"/><rect x="232" y="-10" width="46" height="62"/><rect x="292" y="-40" width="34" height="92"/><rect x="340" y="-22" width="40" height="74"/><rect x="600" y="-28" width="40" height="80"/><rect x="0" y="-26" width="44" height="78"/></g>
 <g style="fill:var(--cityW)"><rect x="170" y="-26" width="6" height="5"/><rect x="182" y="-26" width="6" height="5"/><rect x="170" y="-12" width="6" height="5"/><rect x="182" y="-12" width="6" height="5"/><rect x="298" y="-30" width="6" height="5"/><rect x="312" y="-30" width="6" height="5"/><rect x="298" y="-16" width="6" height="5"/><rect x="312" y="-16" width="6" height="5"/><rect x="348" y="-12" width="6" height="5"/><rect x="362" y="-12" width="6" height="5"/></g>
 <!-- ground -->
-<rect x="0" y="52" width="640" height="348" fill="url(#soilG)"/>
-<rect x="0" y="52" width="640" height="348" fill="url(#pebP)"/>
-<path d="M0 132 Q160 126 320 134 T640 130" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
-<path d="M0 250 Q180 244 330 252 T640 248" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
+<rect x="0" y="52" width="640" height="260" fill="url(#soilG)"/>
+<rect x="0" y="52" width="640" height="260" fill="url(#pebP)"/>
+<path d="M0 168 Q160 162 320 170 T640 166" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
 <!-- existing road: asphalt + base course -->
-<rect x="0" y="52" width="200" height="14" fill="url(#asphP)"/><rect x="450" y="52" width="190" height="14" fill="url(#asphP)"/>
-<rect x="0" y="66" width="200" height="12" style="fill:var(--base)"/><rect x="450" y="66" width="190" height="12" style="fill:var(--base)"/>
-<rect x="0" y="52" width="200" height="2" fill="#fff" opacity=".18"/><rect x="450" y="52" width="190" height="2" fill="#fff" opacity=".18"/>
-<!-- open trench: rough walls, far wall in shade -->
-<path d="M200 52 L202 84 L199 122 L203 170 L200 214 L202 262 L200 342 L450 342 L448 296 L451 244 L447 196 L450 140 L448 96 L450 52Z" fill="url(#wallG)"/>
-<path d="M200 52 L202 84 L199 122 L203 170 L200 214 L202 262 L200 342 L450 342 L448 296 L451 244 L447 196 L450 140 L448 96 L450 52Z" fill="url(#pebP)" opacity=".7"/>
-<rect x="200" y="52" width="250" height="40" fill="url(#shadeTop)"/>
+<rect x="0" y="52" width="150" height="13.7" fill="url(#asphP)"/><rect x="510" y="52" width="130" height="13.7" fill="url(#asphP)"/>
+<rect x="0" y="65.7" width="150" height="14" style="fill:var(--base)"/><rect x="510" y="65.7" width="130" height="14" style="fill:var(--base)"/>
+<rect x="0" y="52" width="150" height="2" fill="#fff" opacity=".18"/><rect x="510" y="52" width="130" height="2" fill="#fff" opacity=".18"/>
+<!-- open trench 2.45 x 1.40 m (147 px/m) -->
+<path d="M150 52 L152 90 L149 130 L152 175 L150 215 L151 257.7 L510 257.7 L508 220 L511 180 L508 135 L510 95 L510 52Z" fill="url(#wallG)"/>
+<path d="M150 52 L152 90 L149 130 L152 175 L150 215 L151 257.7 L510 257.7 L508 220 L511 180 L508 135 L510 95 L510 52Z" fill="url(#pebP)" opacity=".7"/>
+<rect x="150" y="52" width="360" height="26" fill="url(#shadeTop)"/>
 <!-- joint bay pit -->
-<g class="ly" data-s="3"><path d="M470 78 L472 140 L469 200 L471 342 L552 342 L550 260 L553 180 L550 78Z" fill="url(#wallG)"/><path d="M470 78 h82" stroke="#000" stroke-opacity=".25" stroke-width="3"/><g fill="#9C7A4B" stroke="#6E5230" stroke-width="1"><rect x="470" y="80" width="7" height="262"/><rect x="545" y="80" width="7" height="262"/></g></g>
-<g class="ly" data-s="4"><rect x="477" y="256" width="68" height="86" fill="url(#concP)"/><path d="M482 266 h58 M482 280 h58 M482 294 h58" stroke="#4A505A" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/><rect x="477" y="256" width="68" height="3" fill="#fff" opacity=".35"/></g>
-<!-- duct bank: one flat row, two circuits side by side -->
-<g class="ly" data-s="1"><g fill="#6B6F76"><rect x="222" y="314" width="206" height="5" rx="2"/></g></g>
-<g class="ly" data-s="2"><rect x="214" y="262" width="222" height="78" rx="3" fill="url(#concP)"/><rect x="214" y="262" width="222" height="3" fill="#fff" opacity=".4"/><rect x="214" y="334" width="222" height="6" fill="#000" opacity=".12"/></g>
-<g class="ly" data-s="1"><g stroke="#7A3E0E" stroke-width="1.2"><circle cx="240" cy="300" r="13" fill="url(#pipeG)"/><circle cx="272" cy="300" r="13" fill="url(#pipeG)"/><circle cx="304" cy="300" r="13" fill="url(#pipeG)"/><circle cx="346" cy="300" r="13" fill="url(#pipeG)"/><circle cx="378" cy="300" r="13" fill="url(#pipeG)"/><circle cx="410" cy="300" r="13" fill="url(#pipeG)"/></g><g fill="#3B2410"><circle cx="240" cy="300" r="9.5"/><circle cx="272" cy="300" r="9.5"/><circle cx="304" cy="300" r="9.5"/><circle cx="346" cy="300" r="9.5"/><circle cx="378" cy="300" r="9.5"/><circle cx="410" cy="300" r="9.5"/></g></g>
+<g class="ly" data-s="3"><path d="M528 66 L530 130 L527 200 L529 282 L612 282 L610 220 L613 140 L610 66Z" fill="url(#wallG)"/><path d="M528 66 h84" stroke="#000" stroke-opacity=".25" stroke-width="3"/><g fill="#9C7A4B" stroke="#6E5230" stroke-width="1"><rect x="528" y="68" width="7" height="214"/><rect x="605" y="68" width="7" height="214"/></g></g>
+<g class="ly" data-s="4"><rect x="535" y="232" width="70" height="50" fill="url(#concP)"/><path d="M540 242 h60 M540 254 h60 M540 266 h60" stroke="#4A505A" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/><rect x="535" y="232" width="70" height="3" fill="#fff" opacity=".35"/></g>
+<!-- (2) sand bedding 120 mm -->
+<g class="ly" data-s="1"><rect x="150" y="237.1" width="360" height="20.6" fill="url(#sandP)"/><rect x="150" y="237.1" width="360" height="1.5" fill="#fff" opacity=".4"/></g>
+<!-- (3) duct bank zone 480 mm: surround fill -->
+<g class="ly" data-s="4"><rect x="150" y="154.8" width="360" height="82.3" fill="url(#concP)"/><rect x="150" y="154.8" width="360" height="1.5" fill="#fff" opacity=".45"/></g>
+<!-- ducts: circuit 1 (day 1), circuit 2 (day 2) -->
+<g class="ly" data-s="1"><g stroke="#7A3E0E" stroke-width="1.2"><circle cx="205" cy="198" r="13" fill="url(#pipeG)"/><circle cx="245" cy="198" r="13" fill="url(#pipeG)"/><circle cx="285" cy="198" r="13" fill="url(#pipeG)"/></g><g fill="#3B2410"><circle cx="205" cy="198" r="9.5"/><circle cx="245" cy="198" r="9.5"/><circle cx="285" cy="198" r="9.5"/></g></g>
+<g class="ly" data-s="2"><g stroke="#7A3E0E" stroke-width="1.2"><circle cx="375" cy="198" r="13" fill="url(#pipeG)"/><circle cx="415" cy="198" r="13" fill="url(#pipeG)"/><circle cx="455" cy="198" r="13" fill="url(#pipeG)"/></g><g fill="#3B2410"><circle cx="375" cy="198" r="9.5"/><circle cx="415" cy="198" r="9.5"/><circle cx="455" cy="198" r="9.5"/></g></g>
 <!-- XLPE cables pulled -->
-<g class="ly" data-s="5" id="cables"><g fill="#16181C"><circle cx="240" cy="300" r="8"/><circle cx="272" cy="300" r="8"/><circle cx="304" cy="300" r="8"/><circle cx="346" cy="300" r="8"/><circle cx="378" cy="300" r="8"/><circle cx="410" cy="300" r="8"/></g><g fill="#D9DDE2"><circle cx="240" cy="300" r="5.6"/><circle cx="272" cy="300" r="5.6"/><circle cx="304" cy="300" r="5.6"/><circle cx="346" cy="300" r="5.6"/><circle cx="378" cy="300" r="5.6"/><circle cx="410" cy="300" r="5.6"/></g><g fill="#C47A35"><circle cx="240" cy="300" r="3.4"/><circle cx="272" cy="300" r="3.4"/><circle cx="304" cy="300" r="3.4"/><circle cx="346" cy="300" r="3.4"/><circle cx="378" cy="300" r="3.4"/><circle cx="410" cy="300" r="3.4"/></g><g fill="#F5C38D"><circle cx="239" cy="299" r="1.1"/><circle cx="271" cy="299" r="1.1"/><circle cx="303" cy="299" r="1.1"/><circle cx="345" cy="299" r="1.1"/><circle cx="377" cy="299" r="1.1"/><circle cx="409" cy="299" r="1.1"/></g></g>
-<g class="ly" data-s="2"><text class="svs" x="272" y="330" text-anchor="middle" style="fill:var(--ink)">الدائرة 1</text><text class="svs" x="378" y="330" text-anchor="middle" style="fill:var(--ink)">الدائرة 2</text></g>
-<!-- sand bedding, sand backfill with FOC duct -->
-<g class="ly" data-s="4"><rect x="200" y="236" width="250" height="26" fill="url(#sandP)"/><rect x="200" y="236" width="250" height="2" fill="#fff" opacity=".35"/></g>
-<g class="ly" data-s="6"><rect x="200" y="196" width="250" height="40" fill="url(#sandP)"/><rect x="200" y="196" width="250" height="2" fill="#fff" opacity=".35"/><circle cx="420" cy="216" r="9" fill="#F07F22" stroke="#A44F0C" stroke-width="1.5"/><circle cx="420" cy="216" r="5" fill="#5A2C08"/><circle cx="417" cy="213" r="2" fill="#FFC48A"/></g>
-<!-- warning tiles + PVC coated mesh -->
-<g class="ly" data-s="7"><rect x="200" y="188" width="250" height="8" fill="url(#tileP)"/><path d="M200 183 l6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4" fill="none" stroke="#2F7A4F" stroke-width="1.6"/></g>
-<!-- sub-base layers (gravel) -->
-<g class="ly" data-s="8"><rect x="200" y="146" width="250" height="36" fill="url(#gravP)"/><rect x="200" y="146" width="250" height="2" fill="#fff" opacity=".3"/></g>
-<g class="ly" data-s="10"><rect x="200" y="106" width="250" height="40" fill="url(#gravP)"/><rect x="200" y="106" width="250" height="2" fill="#fff" opacity=".3"/></g>
-<g class="ly" data-s="12"><rect x="200" y="66" width="250" height="40" fill="url(#gravP)"/><rect x="200" y="66" width="250" height="2" fill="#fff" opacity=".3"/></g>
-<g class="ly" data-s="9"><rect x="200" y="146" width="250" height="36" fill="#000" opacity=".1"/><path d="M206 150 h238" stroke="#000" stroke-opacity=".25" stroke-width="1" stroke-dasharray="14 6"/></g>
-<g class="ly" data-s="11"><rect x="200" y="106" width="250" height="40" fill="#000" opacity=".1"/><path d="M206 110 h238" stroke="#000" stroke-opacity=".25" stroke-width="1" stroke-dasharray="14 6"/></g>
-<g class="ly" data-s="13"><rect x="200" y="66" width="250" height="40" fill="#000" opacity=".1"/><path d="M206 70 h238" stroke="#000" stroke-opacity=".25" stroke-width="1" stroke-dasharray="14 6"/></g>
-<!-- new asphalt reinstatement -->
-<g class="ly" data-s="15"><rect x="200" y="52" width="250" height="14" fill="url(#asphP)"/><rect x="200" y="52" width="250" height="14" fill="#000" opacity=".25"/><rect x="200" y="52" width="250" height="2" fill="#fff" opacity=".3"/></g>
+<g class="ly" data-s="5"><g fill="#16181C"><circle cx="205" cy="198" r="8"/><circle cx="245" cy="198" r="8"/><circle cx="285" cy="198" r="8"/><circle cx="375" cy="198" r="8"/><circle cx="415" cy="198" r="8"/><circle cx="455" cy="198" r="8"/></g><g fill="#D9DDE2"><circle cx="205" cy="198" r="5.6"/><circle cx="245" cy="198" r="5.6"/><circle cx="285" cy="198" r="5.6"/><circle cx="375" cy="198" r="5.6"/><circle cx="415" cy="198" r="5.6"/><circle cx="455" cy="198" r="5.6"/></g><g fill="#C47A35"><circle cx="205" cy="198" r="3.4"/><circle cx="245" cy="198" r="3.4"/><circle cx="285" cy="198" r="3.4"/><circle cx="375" cy="198" r="3.4"/><circle cx="415" cy="198" r="3.4"/><circle cx="455" cy="198" r="3.4"/></g><g fill="#F5C38D"><circle cx="204" cy="197" r="1.1"/><circle cx="244" cy="197" r="1.1"/><circle cx="284" cy="197" r="1.1"/><circle cx="374" cy="197" r="1.1"/><circle cx="414" cy="197" r="1.1"/><circle cx="454" cy="197" r="1.1"/></g></g>
+<!-- (4) cable protection tiles 50 mm + (5) initial backfill 150 mm with FOC duct -->
+<g class="ly" data-s="6"><rect x="150" y="146.2" width="360" height="8.6" fill="url(#tileP)"/><rect x="150" y="120.5" width="360" height="25.7" fill="url(#sandP)"/><rect x="150" y="120.5" width="360" height="1.5" fill="#fff" opacity=".4"/><circle cx="480" cy="133" r="7" fill="#F07F22" stroke="#A44F0C" stroke-width="1.4"/><circle cx="480" cy="133" r="3.8" fill="#5A2C08"/><circle cx="478" cy="131" r="1.5" fill="#FFC48A"/></g>
+<!-- (6) warning tape 10 mm + (7) warning mesh 10 mm -->
+<g class="ly" data-s="7"><rect x="150" y="118.6" width="360" height="2.4" fill="url(#tapeP)"/><rect x="150" y="116.4" width="360" height="2.4" fill="#2FA05A"/><path d="M150 117.6 h360" stroke="#C9F2D4" stroke-width=".8" stroke-dasharray="2 3"/></g>
+<!-- (8) sub-base 300 mm in three compacted lifts of 100 mm -->
+<g class="ly" data-s="8"><rect x="150" y="100" width="360" height="17.1" fill="url(#gravP)"/><rect x="150" y="100" width="360" height="1.5" fill="#fff" opacity=".3"/></g>
+<g class="ly" data-s="10"><rect x="150" y="82.8" width="360" height="17.2" fill="url(#gravP)"/><rect x="150" y="82.8" width="360" height="1.5" fill="#fff" opacity=".3"/></g>
+<g class="ly" data-s="12"><rect x="150" y="65.7" width="360" height="17.1" fill="url(#gravP)"/><rect x="150" y="65.7" width="360" height="1.5" fill="#fff" opacity=".3"/></g>
+<g class="ly" data-s="9"><rect x="150" y="100" width="360" height="17.1" fill="#000" opacity=".1"/></g>
+<g class="ly" data-s="11"><rect x="150" y="82.8" width="360" height="17.2" fill="#000" opacity=".1"/></g>
+<g class="ly" data-s="13"><rect x="150" y="65.7" width="360" height="17.1" fill="#000" opacity=".1"/></g>
+<!-- (9) asphalt reinstatement 80 mm in two layers -->
+<g class="ly" data-s="15"><rect x="150" y="58.9" width="360" height="6.8" fill="url(#asphP)"/><rect x="150" y="58.9" width="360" height="6.8" fill="#000" opacity=".15"/></g>
+<g class="ly" data-s="16"><rect x="150" y="52" width="360" height="6.9" fill="url(#asphP)"/><rect x="150" y="52" width="360" height="6.9" fill="#000" opacity=".3"/><rect x="150" y="52" width="360" height="1.5" fill="#fff" opacity=".3"/></g>
 <!-- timber shoring + steel struts while trench is open -->
-<g class="mach" id="shore"><g fill="#A07C4C" stroke="#6E5230" stroke-width="1"><rect x="200" y="66" width="8" height="70"/><rect x="200" y="138" width="8" height="70"/><rect x="200" y="210" width="8" height="70"/><rect x="200" y="282" width="8" height="58"/><rect x="442" y="66" width="8" height="70"/><rect x="442" y="138" width="8" height="70"/><rect x="442" y="210" width="8" height="70"/><rect x="442" y="282" width="8" height="58"/></g></g>
-<g class="mach" id="strut"><g fill="#59606A"><rect x="208" y="118" width="234" height="7" rx="2"/><rect x="208" y="218" width="234" height="7" rx="2"/></g><g fill="#8A9099"><rect x="208" y="118" width="234" height="2"/><rect x="208" y="218" width="234" height="2"/></g><g fill="#3E444C"><rect x="208" y="112" width="6" height="19"/><rect x="436" y="112" width="6" height="19"/><rect x="208" y="212" width="6" height="19"/><rect x="436" y="212" width="6" height="19"/></g></g>
+<g class="mach" id="shore"><g fill="#A07C4C" stroke="#6E5230" stroke-width="1"><rect x="150" y="66" width="8" height="94"/><rect x="150" y="162" width="8" height="95.7"/><rect x="502" y="66" width="8" height="94"/><rect x="502" y="162" width="8" height="95.7"/></g></g>
+<g class="mach" id="strut"><g fill="#59606A"><rect x="158" y="96" width="344" height="6" rx="2"/><rect x="158" y="136" width="344" height="6" rx="2"/></g><g fill="#8A9099"><rect x="158" y="96" width="344" height="1.8"/><rect x="158" y="136" width="344" height="1.8"/></g><g fill="#3E444C"><rect x="158" y="90" width="6" height="18"/><rect x="496" y="90" width="6" height="18"/><rect x="158" y="130" width="6" height="18"/><rect x="496" y="130" width="6" height="18"/></g></g>
 <!-- unexcavated soil plug -->
-<g class="plug" id="plug"><rect x="200" y="52" width="250" height="290" fill="url(#soilG)"/><rect x="200" y="52" width="250" height="290" fill="url(#pebP)"/></g>
-<!-- width dimension -->
-<g style="stroke:var(--ink)" stroke-width="1.4" opacity=".75"><path d="M200 362 H450 M200 354 v16 M450 354 v16"/></g>
-<text class="svl" x="325" y="386" text-anchor="middle">عرض الخندق 2.60م · عمق 1.40م</text>
+<g class="plug" id="plug"><rect x="150" y="52" width="360" height="205.7" fill="url(#soilG)"/><rect x="150" y="52" width="360" height="205.7" fill="url(#pebP)"/></g>
+<!-- circuit labels and dimensions -->
+<g class="ly" data-s="2"><text class="svs" x="245" y="272" text-anchor="middle" style="fill:var(--ink)">الدائرة 1</text><text class="svs" x="415" y="272" text-anchor="middle" style="fill:var(--ink)">الدائرة 2</text></g>
+<g style="stroke:var(--ink)" stroke-width="1.4" opacity=".75"><path d="M150 282 H510 M150 275 v14 M510 275 v14"/></g>
+<text class="svl" x="330" y="302" text-anchor="middle">عرض الخندق 2.45م · عمق 1.40م</text>
 <g id="labels"></g>
 <!-- jersey barrier -->
 <g><path d="M22 52 L30 30 L38 24 L98 24 L106 30 L114 52Z" fill="#E9E6DF" stroke="#9C988F" stroke-width="1"/><g clip-path="url(#jbC)" fill="#C8372B"><rect x="34" y="14" width="10" height="50" transform="rotate(25 39 39)"/><rect x="64" y="14" width="10" height="50" transform="rotate(25 69 39)"/><rect x="94" y="14" width="10" height="50" transform="rotate(25 99 39)"/></g><ellipse cx="68" cy="53" rx="50" ry="3" fill="#000" opacity=".2"/></g>
 <!-- worker in PPE -->
-<g class="mach" id="wkr"><ellipse cx="168" cy="53" rx="11" ry="2.5" fill="#000" opacity=".2"/><rect x="162" y="34" width="5" height="18" rx="2" fill="#2B3440"/><rect x="169" y="34" width="5" height="18" rx="2" fill="#2B3440"/><path d="M160 16 q8 -4 16 0 v20 h-16z" fill="#F07F22"/><rect x="160" y="26" width="16" height="3" fill="#E8EEF2"/><path d="M160 18 l-5 14" stroke="#F07F22" stroke-width="4" stroke-linecap="round"/><path d="M176 18 l4 12" stroke="#F07F22" stroke-width="4" stroke-linecap="round"/><circle cx="168" cy="10" r="5" fill="#C99A72"/><path d="M162 9 a6 6 0 0 1 12 0 h2 v2 h-16 v-2z" fill="#F4F4F1"/></g>
-<!-- excavator (Poclain) -->
-<g class="mach" id="exc">
+<g class="mach" id="wkr"><ellipse cx="132" cy="53" rx="11" ry="2.5" fill="#000" opacity=".2"/><rect x="126" y="34" width="5" height="18" rx="2" fill="#2B3440"/><rect x="133" y="34" width="5" height="18" rx="2" fill="#2B3440"/><path d="M124 16 q8 -4 16 0 v20 h-16z" fill="#F07F22"/><rect x="124" y="26" width="16" height="3" fill="#E8EEF2"/><path d="M124 18 l-5 14" stroke="#F07F22" stroke-width="4" stroke-linecap="round"/><path d="M140 18 l4 12" stroke="#F07F22" stroke-width="4" stroke-linecap="round"/><circle cx="132" cy="10" r="5" fill="#C99A72"/><path d="M126 9 a6 6 0 0 1 12 0 h2 v2 h-16 v-2z" fill="#F4F4F1"/></g>
+<!-- excavator (Poclain), tracks on the road beside the trench -->
+<g class="mach" id="exc"><g transform="translate(116 7.6) scale(.86)">
 <ellipse cx="533" cy="54" rx="72" ry="4" fill="#000" opacity=".25"/>
 <rect x="468" y="35" width="130" height="18" rx="9" fill="#26292E"/>
 <g fill="#5A6069"><circle cx="482" cy="44" r="5"/><circle cx="502" cy="46" r="4"/><circle cx="522" cy="46" r="4"/><circle cx="542" cy="46" r="4"/><circle cx="562" cy="46" r="4"/><circle cx="584" cy="44" r="5"/></g>
@@ -278,9 +281,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-s
 <path d="M447 -48 L438 -39 L404 14 L415 18Z" fill="#B8892B" stroke="#7E611C" stroke-width=".8"/>
 <path d="M402 10 L422 15 L420 34 L405 41 L393 31Z" fill="#5E636B"/><path d="M393 31 l-4 4 6 1 M399 37 l-3 4 6 0 M405 41 l-1 5 5 -2" fill="#3E434A" stroke="#3E434A" stroke-width="1"/>
 </g>
-</g>
+</g></g>
 <!-- double drum roller -->
-<g class="mach" id="rol" transform="translate(206 0)">
+<g class="mach" id="rol" transform="translate(155 0)">
 <g class="roll">
 <ellipse cx="62" cy="54" rx="62" ry="3.5" fill="#000" opacity=".25"/>
 <circle cx="20" cy="36" r="16" fill="url(#drumG)" stroke="#4A505A" stroke-width="1.2"/><circle cx="20" cy="36" r="4" fill="#3E444C"/>
@@ -328,6 +331,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-s
 <div><b>10–11 يناير — السفلتة</b><p>لم تُحدَّد معدات السفلتة في الملف؛ إن كانت عبر مقاول باطن فيُذكر ذلك صراحة.</p></div>
 <div><b>2 يناير — وصف النشاط</b><p>النص في الملف غير مكتمل: «Installation of Tiles &amp; wire mesh and making».</p></div>
 <div><b>9 يناير — «MC»</b><p>الرمز كما ورد في الملف دون تفسير؛ يُستحسن كتابته كاملاً.</p></div>
+<div><b>مقطع الخندق — السماكات</b><p>مجموع سماكات الطبقات 1.20م (رمل 120 + مواسير 480 + بلاط 50 + ردم أولي 150 + شريط 10 + شبك 10 + صبيز 300 + أسفلت 80 مم) مقابل عمق 1.40م؛ فرق 200 مم يحتاج توضيحاً. الرسم مُوزَّع على كامل العمق.</p></div>
 <div><b>العمل أيام الجمعة</b><p>الجدول يشمل يومي الجمعة 1 و8 يناير؛ يلزم التأكد من التصاريح وتوفر الاستشاري لاستلام الطبقات.</p></div>
 </div>
 </div>
@@ -414,8 +418,8 @@ if(TODAY>=0&&TODAY<17)h+='<div class="todayln" id="tl"><span>اليوم</span></
 G.innerHTML=h;
 
 /* layer labels in svg */
-const LBL=[[1,300,'مواسير PVC'],[2,278,'مجرى خرساني'],[4,249,'فرشة رمل'],[6,216,'ردم رملي + ألياف'],[7,188,'بلاط تحذيري وشبك'],[8,164,'طبقة أساس 1'],[10,126,'طبقة أساس 2'],[12,86,'طبقة أساس 3'],[15,59,'أسفلت']];
-$('labels').innerHTML=LBL.map(([s,y,t])=>'<g class="ly" data-s="'+s+'"><path d="M150 '+y+' H198" stroke="var(--soft)" stroke-width="1.2"/><text class="svl" x="146" y="'+(y+4)+'" text-anchor="end">'+t+'</text></g>').join('');
+const LBL=[[15,56,'أسفلت 80 مم'],[8,91,'صبيز + دمك 300 مم'],[7,117.6,'شبك تحذيري 10 مم'],[7,119.8,'شريط تحذيري 10 مم'],[6,133,'ردم أولي 150 مم'],[6,150.5,'بلاط حماية 50 مم'],[1,196,'المواسير 480 مم'],[1,247,'فرشة رمل 120 مم']];
+$('labels').innerHTML=LBL.map(([s,y,t],k)=>{const sy=94+k*26;return '<g class="ly" data-s="'+s+'"><path d="M138 '+sy+' H142 L151 '+y+'" fill="none" stroke="var(--soft)" stroke-width="1.1"/><circle cx="151" cy="'+y+'" r="1.8" fill="var(--ink)"/><text class="svl" x="134" y="'+(sy+4)+'" text-anchor="end">'+t+'</text></g>';}).join('');
 
 /* histogram */
 const tot=q=>q?Object.values(q).reduce((a,b)=>a+b,0):0;
