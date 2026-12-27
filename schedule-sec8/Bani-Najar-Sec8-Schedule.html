@@ -149,6 +149,19 @@ h3{font-size:16px;font-weight:800;margin:20px 0 10px;color:var(--soft)}
 .nlist b{display:block;color:#E3C77F;font-family:Cairo,Tahoma,sans-serif;margin-bottom:4px}
 .nlist p{color:#D5DEEA;font-size:15px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.dtab{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:16px}
+.dtab th{background:var(--p0);color:#fff;text-align:right;padding:12px 14px;font-family:Cairo,Tahoma,sans-serif;font-size:15px}
+:root[data-theme=dark] .dtab th{color:#0B1A30}
+.dtab td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.dtab tr:nth-child(even) td{background:var(--cream)}
+.dtab .dt{font-weight:800;font-family:Cairo,Tahoma,sans-serif;white-space:nowrap}
+.dtab .dt small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.dtab .na{color:var(--soft)}
+.dtab .hd{color:var(--goldt);font-weight:700}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;color:var(--soft)}
+.howto b{display:block;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;font-size:16px;margin-bottom:2px}
+@media(max-width:700px){.howto{grid-template-columns:minmax(0,1fr)}.dtab thead{display:none}.dtab tr{display:grid;padding-block:8px}.dtab td{border:0;padding:3px 14px;padding-inline-start:7.5em}.dtab td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-size:13px}.dtab tr{border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -171,6 +184,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-s
 </div>
 </div>
 </header>
+
+<section class="band" id="daily-sec" style="padding-top:8px">
+<div class="wrap">
+<h2>الجدول اليومي — مطابق لملف الإكسيل</h2>
+<div class="howto">
+<div><b>1. الجدول اليومي</b>كل سطر يقابل سطراً في ملف الإكسيل: 16 سطراً من 26 ديسمبر إلى 11 يناير، دون أي يوم ناقص.</div>
+<div><b>2. المخطط الملوّن</b>يجمع الأيام المتتالية لنفس العمل في شريط واحد، والمعيّن الذهبي يعني تسليماً للاستشاري.</div>
+<div><b>3. رسم الخندق</b>اختر أي يوم أو اضغط «تشغيل» لترى ما يُنفَّذ داخل الخندق في ذلك اليوم.</div>
+</div>
+<table class="dtab"><thead><tr><th style="width:15%">التاريخ</th><th style="width:37%">العمل المطلوب</th><th style="width:22%">المعدات</th><th style="width:16%">العمالة</th><th style="width:10%">تسليم</th></tr></thead><tbody id="dtab"></tbody></table>
+</div>
+</section>
 
 <section class="band gband" id="gantt-sec">
 <div class="wrap">
@@ -436,6 +461,13 @@ $('eqsum').innerHTML=Object.keys(EQN).map((k,j)=>{const x=days[k];return '<div c
 
 /* holds */
 $('holds').innerHTML=D.map((d,i)=>d.h?'<li data-i="'+i+'" tabindex="0"><b>'+WD[dt(i).getDay()]+' '+fmt(dt(i))+'</b><span>'+d.h+'</span></li>':'').join('');
+
+/* daily table: one row per Excel line (10 & 11 Jan together) */
+{const eqTxt=q=>q?Object.entries(q).map(([k,n])=>EQN[k]+' (عدد '+n+')').join('، '):'<span class="na">غير محددة في الملف</span>';
+const crew=d=>d.nc?'<span class="na">غير محددة في الملف</span>':'مهندس موقع، فورمان، 2 علاقات عامة، 8 عمال';
+let r='';D.forEach((d,i)=>{if(i===16)return;const x=dt(i);const date=i===15?'10 و11 يناير<small>الأحد والاثنين</small>':fmt(x)+'<small>'+WD[x.getDay()]+'</small>';
+r+='<tr><td class="dt" data-l="التاريخ">'+date+'</td><td data-l="العمل">'+d.a+'</td><td data-l="المعدات">'+eqTxt(d.q)+'</td><td data-l="العمالة">'+crew(d)+'</td><td class="hd" data-l="تسليم">'+(d.h?'نعم':'—')+'</td></tr>';});
+$('dtab').innerHTML=r;}
 
 /* crew svg */
 const person=c=>'<svg viewBox="0 0 22 34" aria-hidden="true"><circle class="'+c+'" cx="11" cy="7" r="5.5"/><path class="'+c+'" d="M3 33 V20 a8 8 0 0 1 16 0 V33z"/></svg>';
